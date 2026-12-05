@@ -7,8 +7,12 @@
 <style>
   :root { --bg:#f4f1ea; --ink:#1c1916; --muted:#5c564e; --line:#d9d2c6; --card:#fffdf8; --ski:#1d4e3a; --drive:#6b3f16; --travel:#1e3a5f; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; padding:20px 16px 48px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Hiragino Sans GB",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; padding:20px 16px 48px; }
   main { max-width:40rem; margin:0 auto; }
+  .top { display:flex; justify-content:flex-end; margin-bottom:10px; }
+  .lang { display:flex; gap:4px; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:3px; }
+  .lang button { appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-size:.85rem; padding:5px 12px; border-radius:999px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:var(--ink); color:#fff; }
   h1 { font-size:1.75rem; font-weight:650; letter-spacing:-.02em; margin-bottom:.35rem; }
   .lede { color:var(--muted); margin-bottom:1.25rem; }
   .warn { background:#f8efe2; border:1px solid #e6d3b3; border-radius:12px; padding:12px 14px; margin:0 0 1.25rem; font-size:.95rem; }
@@ -23,64 +27,130 @@
   a { color:#1a4d8c; }
   .maps { margin-top:8px; }
   footer { color:var(--muted); font-size:.8rem; margin-top:1.5rem; }
+  [data-lang="zh"] body, body.zh { }
+  .en, .zh { display:none; }
+  html[lang="en"] .en, html[lang="zh-Hant"] .zh { display:block; }
+  html[lang="en"] h2 .en, html[lang="zh-Hant"] h2 .zh,
+  html[lang="en"] .tag.en, html[lang="zh-Hant"] .tag.zh { display:inline; }
+  html[lang="zh-Hant"] .tag { letter-spacing:.08em; text-transform:none; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Niseko · 5–11 Dec 2026</h1>
-  <p class="lede">Everyday plan from a Niseko Hirafu base: three ski days, three scenic road trips, plus airport transfer days. All times are Japan time (JST).</p>
+  <div class="top">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">English</button>
+      <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
 
-  <div class="warn">
+  <h1 class="en">Niseko · 5–11 Dec 2026</h1>
+  <h1 class="zh">二世谷 · 2026年12月5日至11日</h1>
+  <p class="lede en">Everyday plan from a Niseko Hirafu base: three ski days, three scenic road trips, plus airport transfer days. All times are Japan time (JST).</p>
+  <p class="lede zh">以二世谷比羅夫為基地的每日行程：三天滑雪、三天風景自駕，再加上機場接送日。所有時間均為日本時間（JST）。</p>
+
+  <div class="warn en">
     Saturday night and Friday’s airport run both cross mountain passes (Nakayama from Sapporo, Bifue from Chitose) that can be icy or close in heavy snow. Check 北の道ナビ before you leave. Do not use the closed Panorama Line (Route 66 between Kyowa and Rankoshi), Route 268, or Echo Line (Route 58). Orofure Pass is only open 9:00 AM–5:00 PM JST; the Thursday loop uses the expressway instead (tolls).
+  </div>
+  <div class="warn zh">
+    星期六晚上和星期五往機場的路，都會經過可能結冰、大雪時會封閉的峠道（札幌方向是中山峠，千歲方向是美笛峠）。出發前請先查「北の道ナビ」。不要走已封閉的パノラマライン（66號線、共和至蘭越段）、268號線，或エコーライン（58號線）。オロフレ峠只在上午9時至下午5時（JST）開放；星期四的環線改走高速公路（需付費）。
   </div>
 
   <article class="day">
-    <h2>Saturday 5 Dec <span class="tag travel">Airport day</span></h2>
-    <p>Arrive at New Chitose Airport (Sapporo), pick up the rental car, then go into Sapporo city for dinner. Leave Sapporo at <strong>6:30 PM</strong> and drive to your Niseko apartment.</p>
-    <ul>
+    <h2><span class="en">Saturday 5 Dec</span><span class="zh">星期六 12月5日</span> <span class="tag travel en">Airport day</span><span class="tag travel zh">機場日</span></h2>
+    <p class="en">Arrive at New Chitose Airport (Sapporo), pick up the rental car, then go into Sapporo city for dinner. Leave Sapporo at <strong>6:30 PM</strong> and drive to your Niseko apartment.</p>
+    <p class="zh">抵達新千歲機場（札幌），取車後前往札幌市區用餐。晚上<strong>6:30</strong>離開札幌，開車到二世谷公寓入住。</p>
+    <ul class="en">
       <li>Chitose to central Sapporo is usually about 40–50 minutes.</li>
       <li>Sapporo to Hirafu is about 1 hour 45 minutes on the expressway, or about 2 hours via Route 230 and Nakayama Pass, in normal conditions. Tonight is snowy — allow about 2.5–3 hours and expect to reach Hirafu around 9:00–9:30 PM, later if the pass is slow.</li>
     </ul>
-    <p class="maps"><a href="https://www.google.com/maps/dir/New+Chitose+Airport/Sapporo,+Hokkaido/Niseko+Hirafu,+Hokkaido">Google Maps: Chitose → Sapporo → Hirafu</a></p>
+    <ul class="zh">
+      <li>千歲到札幌市中心通常約40至50分鐘。</li>
+      <li>正常情況下，札幌到比羅夫走高速公路約1小時45分，或經230號線和中山峠約2小時。今晚有雪——請預留約2.5至3小時，預計晚上9:00至9:30到比羅夫；峠道慢的話會更晚。</li>
+    </ul>
+    <p class="maps en"><a href="https://www.google.com/maps/dir/New+Chitose+Airport/Sapporo,+Hokkaido/Niseko+Hirafu,+Hokkaido">Google Maps: Chitose → Sapporo → Hirafu</a></p>
+    <p class="maps zh"><a href="https://www.google.com/maps/dir/New+Chitose+Airport/Sapporo,+Hokkaido/Niseko+Hirafu,+Hokkaido">Google 地圖：千歲 → 札幌 → 比羅夫</a></p>
   </article>
 
   <article class="day">
-    <h2>Sunday 6 Dec <span class="tag drive">Road trip</span></h2>
-    <p>Yoichi and the Nikka Distillery — about 1–1.5 hours each way. Museum, shop, and lunch, without going out to the closed Shakotan tip.</p>
-    <p class="maps"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Nikka+Whisky+Yoichi+Distillery/Niseko+Hirafu,+Hokkaido">Google Maps: Hirafu → Nikka Yoichi → Hirafu</a></p>
+    <h2><span class="en">Sunday 6 Dec</span><span class="zh">星期日 12月6日</span> <span class="tag drive en">Road trip</span><span class="tag drive zh">自駕</span></h2>
+    <p class="en">Yoichi and the Nikka Distillery — about 1–1.5 hours each way. Museum, shop, and lunch, without going out to the closed Shakotan tip.</p>
+    <p class="zh">余市和余市蒸餾所（Nikka）——單程約1至1.5小時。參觀博物館、商店並午餐，不去已封閉的積丹岬。</p>
+    <p class="maps en"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Nikka+Whisky+Yoichi+Distillery/Niseko+Hirafu,+Hokkaido">Google Maps: Hirafu → Nikka Yoichi → Hirafu</a></p>
+    <p class="maps zh"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Nikka+Whisky+Yoichi+Distillery/Niseko+Hirafu,+Hokkaido">Google 地圖：比羅夫 → 余市蒸餾所 → 比羅夫</a></p>
   </article>
 
   <article class="day">
-    <h2>Monday 7 Dec <span class="tag drive">Road trip</span></h2>
-    <p>Otaru Canal and town — about 1.5 hours each way. This is the week’s best weather window for Otaru.</p>
-    <p class="maps"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Otaru+Canal,+Otaru/Niseko+Hirafu,+Hokkaido">Google Maps: Hirafu → Otaru Canal → Hirafu</a></p>
+    <h2><span class="en">Monday 7 Dec</span><span class="zh">星期一 12月7日</span> <span class="tag drive en">Road trip</span><span class="tag drive zh">自駕</span></h2>
+    <p class="en">Otaru Canal and town — about 1.5 hours each way. This is the week’s best weather window for Otaru.</p>
+    <p class="zh">小樽運河和市區——單程約1.5小時。這是本週去小樽天氣最好的一天。</p>
+    <p class="maps en"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Otaru+Canal,+Otaru/Niseko+Hirafu,+Hokkaido">Google Maps: Hirafu → Otaru Canal → Hirafu</a></p>
+    <p class="maps zh"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Otaru+Canal,+Otaru/Niseko+Hirafu,+Hokkaido">Google 地圖：比羅夫 → 小樽運河 → 比羅夫</a></p>
   </article>
 
   <article class="day">
-    <h2>Tuesday 8 Dec <span class="tag ski">Ski</span></h2>
-    <p>Grand Hirafu, Ace/King base. This is the powder day, about 8 cm of snow, so stay off the long roads. Coffee at POWDERHOOD from 8:00 AM, lunch there at the gondola base, dinner at 7:00 PM at AFURI in Setsu (cashless, book on TableCheck). Lifts shut mid-afternoon; night skiing starts 12 Dec.</p>
+    <h2><span class="en">Tuesday 8 Dec</span><span class="zh">星期二 12月8日</span> <span class="tag ski en">Ski</span><span class="tag ski zh">滑雪</span></h2>
+    <p class="en">Grand Hirafu, Ace/King base. This is the powder day, about 8 cm of snow, so stay off the long roads. Coffee at POWDERHOOD from 8:00 AM, lunch there at the gondola base, dinner at 7:00 PM at AFURI in Setsu (cashless, book on TableCheck). Lifts shut mid-afternoon; night skiing starts 12 Dec.</p>
+    <p class="zh">滑雪場 Grand Hirafu，Ace／King 山腳。這是粉雪日，約有8厘米新雪，不宜走遠路。POWDERHOOD 上午8時起供應咖啡，午餐也在纜車站腳下這裡；晚上7時在 Setsu 的 AFURI 用餐（不收現金，請用 TableCheck 訂位）。纜車下午較早收車；夜滑從12月12日才開始。</p>
   </article>
 
   <article class="day">
-    <h2>Wednesday 9 Dec <span class="tag ski">Ski</span></h2>
-    <p>Ski Rusutsu. More snow is likely (about 2 cm in Niseko), better spent on the mountain than on a long drive.</p>
+    <h2><span class="en">Wednesday 9 Dec</span><span class="zh">星期三 12月9日</span> <span class="tag ski en">Ski</span><span class="tag ski zh">滑雪</span></h2>
+    <p class="en">Ski Rusutsu. More snow is likely (about 2 cm in Niseko), better spent on the mountain than on a long drive.</p>
+    <p class="zh">去留壽都（Rusutsu）滑雪。當天可能還有雪（二世谷約2厘米），與其跑遠路，不如留在山上。</p>
   </article>
 
   <article class="day">
-    <h2>Thursday 10 Dec <span class="tag drive">Road trip</span></h2>
-    <p>Lake Toya and Noboribetsu Hell Valley, the clearest day of the week. Leave Hirafu at 8:00 AM. Lunch at Soup Curry HLAHAL in Toyako Onsen (last order 2:00 PM). Walk the main Hell Valley boardwalk only, then start back by 3:30 PM. Dinner at 7:00 PM at DASHIDO NISEKO in Hirafu (book on TableCheck). The live route is about 3 hours 18 minutes of driving and 206 km, with tolls, on the expressway — not Orofure Pass. Overnight in Niseko is very cold, about -13°C.</p>
-    <p class="maps"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Toyako+Onsen,+Hokkaido/Noboribetsu+Jigokudani/Niseko+Hirafu,+Hokkaido">Google Maps: Hirafu → Toyako Onsen → Jigokudani → Hirafu</a></p>
+    <h2><span class="en">Thursday 10 Dec</span><span class="zh">星期四 12月10日</span> <span class="tag drive en">Road trip</span><span class="tag drive zh">自駕</span></h2>
+    <p class="en">Lake Toya and Noboribetsu Hell Valley, the clearest day of the week. Leave Hirafu at 8:00 AM. Lunch at Soup Curry HLAHAL in Toyako Onsen (last order 2:00 PM). Walk the main Hell Valley boardwalk only, then start back by 3:30 PM. Dinner at 7:00 PM at DASHIDO NISEKO in Hirafu (book on TableCheck). The live route is about 3 hours 18 minutes of driving and 206 km, with tolls, on the expressway — not Orofure Pass. Overnight in Niseko is very cold, about -13°C.</p>
+    <p class="zh">洞爺湖和登別地獄谷，本週最晴朗的一天。上午8時離開比羅夫。午餐在洞爺湖溫泉的 Soup Curry HLAHAL（最後點餐下午2時）。只走地獄谷主要木棧道，下午3:30前回程。晚上7時在比羅夫的 DASHIDO NISEKO 用餐（請用 TableCheck 訂位）。即時路線大約需駕駛3小時18分、全程206公里，走高速公路需付費——不走オロフレ峠。當晚二世谷很冷，約−13°C。</p>
+    <p class="maps en"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Toyako+Onsen,+Hokkaido/Noboribetsu+Jigokudani/Niseko+Hirafu,+Hokkaido">Google Maps: Hirafu → Toyako Onsen → Jigokudani → Hirafu</a></p>
+    <p class="maps zh"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/Toyako+Onsen,+Hokkaido/Noboribetsu+Jigokudani/Niseko+Hirafu,+Hokkaido">Google 地圖：比羅夫 → 洞爺湖溫泉 → 地獄谷 → 比羅夫</a></p>
   </article>
 
   <article class="day">
-    <h2>Friday 11 Dec <span class="tag travel">Airport day</span></h2>
-    <p>Return the rental car at New Chitose Airport by <strong>3:30 PM</strong>. Leave Hirafu by <strong>12:00 noon</strong>, or by 11:30 AM if Friday’s flurries look messy. The drive is about 2 hours 5 minutes in normal conditions via Route 276 and Bifue Pass, and about 2 hours 45 minutes in snow. Skip a morning ski if it would make you late — this is the airport run.</p>
-    <p class="maps"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/New+Chitose+Airport">Google Maps: Hirafu → New Chitose Airport</a></p>
+    <h2><span class="en">Friday 11 Dec</span><span class="zh">星期五 12月11日</span> <span class="tag travel en">Airport day</span><span class="tag travel zh">機場日</span></h2>
+    <p class="en">Return the rental car at New Chitose Airport by <strong>3:30 PM</strong>. Leave Hirafu by <strong>12:00 noon</strong>, or by 11:30 AM if Friday’s flurries look messy. The drive is about 2 hours 5 minutes in normal conditions via Route 276 and Bifue Pass, and about 2 hours 45 minutes in snow. Skip a morning ski if it would make you late — this is the airport run.</p>
+    <p class="zh">下午<strong>3:30</strong>前，把租車還到新千歲機場。請在<strong>中午12:00</strong>前離開比羅夫；若星期五的小雪看起來麻煩，則在上午11:30前出發。正常情況下經276號線和美笛峠約2小時5分，下雪時約2小時45分。如果早上滑雪會趕不上，就不要滑——這天以還車為主。</p>
+    <p class="maps en"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/New+Chitose+Airport">Google Maps: Hirafu → New Chitose Airport</a></p>
+    <p class="maps zh"><a href="https://www.google.com/maps/dir/Niseko+Hirafu,+Hokkaido/New+Chitose+Airport">Google 地圖：比羅夫 → 新千歲機場</a></p>
   </article>
 
-  <footer>
+  <footer class="en">
     Built for a Niseko stay 5–11 Dec 2026. Road times are typical figures from Grand Hirafu and winter driving guides, not a live traffic estimate. Confirm openings, hours, and 北の道ナビ on the day.
   </footer>
+  <footer class="zh">
+    為2026年12月5日至11日的二世谷行程而設。車程為 Grand Hirafu 及冬季駕駛資料的一般數字，並非即時路況。出發當天請再確認開放情況、營業時間，以及「北の道ナビ」。
+  </footer>
 </main>
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(lang) {
+    var isZh = lang === "zh";
+    root.lang = isZh ? "zh-Hant" : "en";
+    document.getElementById("btn-en").setAttribute("aria-pressed", isZh ? "false" : "true");
+    document.getElementById("btn-zh").setAttribute("aria-pressed", isZh ? "true" : "false");
+    document.title = isZh ? "二世谷 · 2026年12月5日至11日" : "Niseko · 5–11 Dec 2026";
+    try { localStorage.setItem("niseko-lang", isZh ? "zh" : "en"); } catch (e) {}
+    if (history.replaceState) {
+      var url = new URL(location.href);
+      if (isZh) url.searchParams.set("lang", "zh");
+      else url.searchParams.delete("lang");
+      history.replaceState(null, "", url);
+    }
+  }
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "zh" || q === "zh-Hant" || q === "zh-TW" || q === "zh-HK") start = "zh";
+    else if (q === "en") start = "en";
+    else if (localStorage.getItem("niseko-lang") === "zh") start = "zh";
+  } catch (e) {}
+  setLang(start);
+  document.getElementById("btn-en").addEventListener("click", function () { setLang("en"); });
+  document.getElementById("btn-zh").addEventListener("click", function () { setLang("zh"); });
+})();
+</script>
 </body>
 </html>
