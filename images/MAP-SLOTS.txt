@@ -1,0 +1,9 @@
+Capture Google Maps screenshots and save as:
+map-sat-cts-sapporo-hirafu.jpg
+map-sun-biei.jpg
+map-mon-yoichi-otaru.jpg
+map-wed-rusutsu-yotei.jpg
+map-thu-yotei-toya-nobo.jpg
+map-fri-hirafu-cts.jpg
+
+Maps URLs are on index.html for each driving day.
